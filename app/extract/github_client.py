@@ -1,13 +1,18 @@
 import os
 import requests
+from dotenv import load_dotenv
+load_dotenv()
+token = os.getenv("TOKEN")
 
 
-token = os.getenv('TOKEN')
-headers = {"Authorization": f"token {token}"}
 
+headers = {
+    "Authorization": f"Bearer {token}",
+    "Accept": "application/vnd.github+json"
+}
 
-def get_repository(owner:str,repo:str):
-    url = f"https://api.github.com/repos/{owner}/{repo}"
-    response = requests.get(url , headers=headers)
-    data = response.json()
-    return data
+response = requests.get("https://api.github.com/user", headers=headers)
+
+def get_repository(owner, repo):
+    result = requests.get(f"https://api.github.com/repos/{owner}/{repo}", headers=headers)
+    return result.json()
