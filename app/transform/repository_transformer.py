@@ -1,7 +1,7 @@
 
 def transform_repository(data):
     repository = {
-        "id": data["id"],
+        "repo_id": data["id"],
         "owner": data["owner"]["login"],
         "name": data["name"],
         "description": data["description"],
